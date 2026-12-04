@@ -181,52 +181,52 @@
             {
                 "code": "sh601233",
                 "name": "桐昆股份",
-                "weight": 9.08
+                "weight": 9.09
+            },
+            {
+                "code": "sz002714",
+                "name": "牧原股份",
+                "weight": 4.03
             },
             {
                 "code": "sh603225",
                 "name": "新凤鸣",
-                "weight": 8.4
+                "weight": 3.15
             },
             {
-                "code": "sz000683",
-                "name": "博源化工",
-                "weight": 5.28
-            },
-            {
-                "code": "sh600309",
-                "name": "万华化学",
-                "weight": 4.43
-            },
-            {
-                "code": "sz300390",
-                "name": "天华新能",
-                "weight": 3.6
-            },
-            {
-                "code": "sz000688",
-                "name": "国城矿业",
-                "weight": 3.23
-            },
-            {
-                "code": "sz002001",
-                "name": "新和成",
-                "weight": 3.17
-            },
-            {
-                "code": "sh600285",
-                "name": "羚锐制药",
-                "weight": 3.17
+                "code": "sz002064",
+                "name": "华峰化学",
+                "weight": 3.0
             },
             {
                 "code": "sz300750",
                 "name": "宁德时代",
-                "weight": 3.12
+                "weight": 2.99
             },
             {
-                "code": "sz001203",
-                "name": "大中矿业",
-                "weight": 3.06
+                "code": "sh603198",
+                "name": "迎驾贡酒",
+                "weight": 2.86
+            },
+            {
+                "code": "sh600566",
+                "name": "济川药业",
+                "weight": 2.86
+            },
+            {
+                "code": "sz002541",
+                "name": "鸿路钢构",
+                "weight": 2.84
+            },
+            {
+                "code": "sz000893",
+                "name": "亚钾国际",
+                "weight": 2.76
+            },
+            {
+                "code": "sz000831",
+                "name": "中国稀土",
+                "weight": 2.52
             }
         ],
         "shares": 213177.79

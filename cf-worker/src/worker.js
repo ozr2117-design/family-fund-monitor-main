@@ -387,8 +387,10 @@ async function fetchFundHoldings(fundCode) {
     const match = text.match(/content:"(.*?)",/s);
     if (!match) return [];
     const html = match[1];
+    const t1Match = html.match(/<table[^>]*>(.*?)<\/table>/is);
+    const tableHtml = t1Match ? t1Match[1] : html;
     const holdings = [];
-    const rows = [...html.matchAll(/<tr[^>]*>(.*?)<\/tr>/gis)].map((m) => m[1]);
+    const rows = [...tableHtml.matchAll(/<tr[^>]*>(.*?)<\/tr>/gis)].map((m) => m[1]);
     for (let i = 1; i < rows.length; i++) {
       const cols = [...rows[i].matchAll(/<td[^>]*>(.*?)<\/td>/gis)].map((m) => m[1]);
       if (cols.length >= 9) {
@@ -405,6 +407,7 @@ async function fetchFundHoldings(fundCode) {
           holdings.push({ code: `${prefix}${stockCode}`, name: stockName, weight });
         }
       }
+      if (holdings.length >= 10) break;
     }
     return holdings;
   } catch {
