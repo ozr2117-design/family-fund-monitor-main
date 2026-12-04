@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "family-wealth",
+  "account_id": "006960eb51dac6fb10e8b8b253083c1f",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-05-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "GITHUB_OWNER": "ozr2117-design",
+    "GITHUB_REPO": "family-fund-monitor-main",
+    "GITHUB_BRANCH": "main"
+  }
+}

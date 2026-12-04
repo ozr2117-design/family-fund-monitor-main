@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Family Wealth</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💎</text></svg>">
+  <style>
+    :root {
+      --bg-base: #fdfdfd;
+      --text-main: #31333f;
+      --text-muted: #8e8e93;
+      --red: #ff3b30;
+      --green: #34c759;
+      --blue: #007aff;
+      --glass-bg: rgba(255, 255, 255, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.05);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255, 230, 240, 0.45) 0%, rgba(255, 255, 255, 0) 40%),
+        radial-gradient(circle at 90% 80%, rgba(230, 240, 255, 0.45) 0%, rgba(255, 255, 255, 0) 40%),
+        var(--bg-base);
+      background-attachment: fixed;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", sans-serif;
+      color: var(--text-main);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+
+    /* 顶部栏 */
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+    }
+
+    .greeting-line {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .refresh-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34c759;
+      opacity: 0.7;
+      cursor: pointer;
+    }
+    .refresh-dot.loading {
+      background: #007aff;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .title-row h1 {
+      margin: 0;
+      color: #333;
+      letter-spacing: 0.5px;
+      font-weight: 300;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(5px);
+    }
+    .status-pill.trading {
+      background: rgba(227, 242, 253, 0.7);
+      color: #1565c0;
+    }
+    .status-pill.closed {
+      background: rgba(245, 245, 247, 0.75);
+      color: #666;
+    }
+
+    /* Settings 按钮与 Popover */
+    .settings-wrap { position: relative; flex-shrink: 0; }
+
+    .settings-btn {
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background-color: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+      color: #555;
+      font-size: 13px;
+      padding: 7px 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .settings-btn:hover {
+      background: #fff;
+      color: var(--blue);
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.15);
+      border-color: var(--blue);
+    }
+
+    .popover {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 42px;
+      width: 310px;
+      max-width: calc(100vw - 36px);
+      max-height: 78vh;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(22px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+      padding: 16px;
+      z-index: 100;
+    }
+    .popover.open { display: block; }
+
+    .pop-caption {
+      font-size: 11px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 10px 0 6px;
+    }
+    .pop-caption:first-child { margin-top: 0; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .switch {
+      position: relative;
+      width: 38px;
+      height: 22px;
+      background: #d1d1d6;
+      border-radius: 99px;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    .switch.on { background: var(--blue); }
+    .switch.on::after { transform: translateX(16px); }
+
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.65);
+      padding: 10px 13px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      font-size: 13px;
+      font-weight: 500;
+      color: #444;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .menu-btn:hover { background: #f2f4f8; transform: translateX(2px); }
+    .menu-btn.active { background: #eaf3ff; border-color: #b7d7ff; color: #005ecb; }
+
+    .pop-divider { height: 1px; background: rgba(0,0,0,0.06); margin: 12px 0; }
+
+    .primary-btn {
+      width: 100%;
+      padding: 9px 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      font-family: inherit;
+    }
+    .primary-btn:hover { opacity: 0.9; }
+    .primary-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .info-box {
+      background: #eef6ff;
+      color: #165996;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .form-fund-item { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(0,0,0,0.05); }
+    .form-fund-name { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-field label { display: block; font-size: 11px; color: #666; margin-bottom: 3px; }
+    .form-field input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #dcdfe6;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+      font-family: inherit;
+    }
+    .form-field input:focus { border-color: var(--blue); }
+
+    /* 2x2 核心收益看板 */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .metric-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      padding: 15px 14px;
+      border-radius: 20px;
+      box-shadow: var(--glass-shadow);
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .metric-date { font-size: 11px; color: #999; font-weight: 400; }
+
+    .metric-value {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .metric-delta { font-size: 11px; margin-top: 4px; font-weight: 500; }
+
+    /* 区块标题 */
+    .section-header {
+      margin: 22px 0 10px 2px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .section-title {
+      color: #999;
+      font-size: 12px;
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+    .section-sub {
+      font-size: 11px;
+      color: #999;
+    }
+
+    /* 基金折叠卡片 */
+    .fund-card {
+      border-radius: 16px;
+      background-color: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .fund-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+      text-align: left;
+      font-family: inherit;
+    }
+    .fund-header:hover { background: rgba(255, 255, 255, 0.45); }
+    .fund-chevron {
+      font-size: 12px;
+      color: #999;
+      transition: transform 0.2s;
+    }
+    .fund-card.expanded .fund-chevron { transform: rotate(180deg); }
+
+    .fund-body {
+      display: none;
+      padding: 2px 16px 16px;
+    }
+    .fund-card.expanded .fund-body { display: block; }
+
+    /* 审计胶囊 */
+    .audit-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    /* 昨日盈亏条 */
+    .yesterday-bar {
+      background-color: rgba(248, 249, 250, 0.75);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .y-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .y-date { color: #8e8e93; font-size: 12px; font-weight: 500; }
+    .y-sep { width: 1px; height: 12px; background: #ddd; }
+    .y-val { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .streak-badge {
+      background: rgba(0, 0, 0, 0.04);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #555;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    /* 信号卡片 */
+    .signal-buy {
+      background-color: #f6ffed;
+      border: 1px solid #b7eb8f;
+      color: #389e0d;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .signal-sell {
+      background-color: #fff2f0;
+      border: 1px solid #ffccc7;
+      color: #cf1322;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .signal-action { font-size: 15px; margin-top: 4px; }
+
+    /* 详情双栏区 */
+    .card-detail-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 2fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 560px) {
+      .card-detail-grid { grid-template-columns: 1fr; }
+    }
+
+    .detail-box {
+      background: rgba(255, 255, 255, 0.65);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .detail-label { font-size: 12px; color: #888; margin-bottom: 2px; }
+    .detail-profit { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .detail-principal { font-size: 16px; color: #333; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    .stocks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 12px;
+    }
+    .ios-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      min-width: 0;
+    }
+    .ios-index { font-size: 12px; color: #aaa; width: 20px; font-weight: 600; flex-shrink: 0; }
+    .ios-name {
+      font-size: 13px;
+      color: #333;
+      font-weight: 500;
+      flex: 1;
+      margin-right: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ios-pill {
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      min-width: 52px;
+      text-align: right;
+      color: #fff;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 底部大盘 */
+    .divider { height: 1px; background: rgba(0, 0, 0, 0.07); margin: 22px 0 14px; }
+    .indices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .index-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      padding: 14px 12px;
+      border-radius: 18px;
+      box-shadow: var(--glass-shadow);
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .index-name { font-size: 12px; color: #555; margin-bottom: 6px; }
+    .index-val { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(30, 30, 32, 0.9);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 200;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Stability chart */
+    .chart-box {
+      margin-top: 8px;
+      background: #fafafa;
+      border-radius: 10px;
+      padding: 8px;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: #555;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    .skeleton {
+      text-align: center;
+      padding: 60px 20px;
+      color: #888;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 顶部栏 -->
+    <div class="topbar">
+      <div>
+        <div class="greeting-line">
+          <span id="greeting-text">Loading...</span>
+          <span id="refresh-dot" class="refresh-dot" title="点击立即刷新" onclick="fetchDashboard(true)"></span>
+        </div>
+        <div class="title-row">
+          <h1>Family Wealth</h1>
+          <div id="status-pill" class="status-pill closed">
+            <span id="status-icon">☕</span>
+            <span id="status-text">休市中</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-wrap">
+        <button class="settings-btn" id="settings-btn" onclick="togglePopover(event)">⚙️ Settings</button>
+        <div class="popover" id="settings-popover" onclick="event.stopPropagation()">
+          <div class="pop-caption">Mode</div>
+          <div class="toggle-row" onclick="toggleZenMode()">
+            <span>🧘 禅模式 (隐藏金额)</span>
+            <div id="zen-switch" class="switch"></div>
+          </div>
+
+          <div class="pop-caption">Views</div>
+          <button class="menu-btn active" id="nav-dashboard" onclick="setPanel('dashboard')">📡 实时看板</button>
+          <button class="menu-btn" id="nav-holdings" onclick="setPanel('holdings')">💰 持仓管理</button>
+
+          <div class="pop-caption">Actions</div>
+          <button class="menu-btn" id="nav-snapshot" onclick="setPanel('snapshot')">💾 收盘存证</button>
+          <button class="menu-btn" id="nav-audit" onclick="setPanel('audit')">⚖️ 晚间审计</button>
+          <button class="menu-btn" id="nav-quarter" onclick="setPanel('quarter')">🔄 季报更新</button>
+
+          <div id="panel-area"></div>
+
+          <div class="pop-divider"></div>
+          <button class="menu-btn" onclick="toggleStabilityChart()">📊 Stability Check</button>
+          <div id="stability-chart-wrap" style="display:none;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div id="main-content">
+      <div class="skeleton">正在连接实时行情...</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let state = {
+      data: null,
+      zenMode: localStorage.getItem("fw_zen_mode") === "1",
+      activePanel: "dashboard",
+      expandedFunds: new Set(),
+      chartOpen: false,
+      localToken: localStorage.getItem("fw_github_token") || "",
+      toastTimer: null,
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function fmtMoney(num, withDecimals = false) {
+      const sign = num >= 0 ? "+" : "-";
+      const abs = Math.abs(num);
+      if (withDecimals) return `${sign}¥${abs.toFixed(1)}`;
+      return `${sign}${Math.round(abs).toLocaleString("en-US")}`;
+    }
+
+    function togglePopover(e) {
+      e.stopPropagation();
+      const pop = document.getElementById("settings-popover");
+      pop.classList.toggle("open");
+      if (pop.classList.contains("open")) {
+        renderPanelArea();
+      }
+    }
+
+    document.addEventListener("click", () => {
+      document.getElementById("settings-popover").classList.remove("open");
+    });
+
+    function toggleZenMode() {
+      state.zenMode = !state.zenMode;
+      localStorage.setItem("fw_zen_mode", state.zenMode ? "1" : "0");
+      document.getElementById("zen-switch").classList.toggle("on", state.zenMode);
+      renderMain();
+    }
+
+    function setPanel(panel) {
+      state.activePanel = panel;
+      ["dashboard", "holdings", "snapshot", "audit", "quarter"].forEach((p) => {
+        const btn = document.getElementById(`nav-${p}`);
+        if (btn) btn.classList.toggle("active", p === panel);
+      });
+      renderPanelArea();
+    }
+
+    function saveLocalToken(val) {
+      state.localToken = val.trim();
+      localStorage.setItem("fw_github_token", state.localToken);
+    }
+
+    function tokenInputHtml() {
+      if (state.data?.has_server_token) return "";
+      return `
+        <div class="form-field" style="margin-bottom:10px;">
+          <label>GitHub Token (仅保存在本机浏览器，用于写回仓库)</label>
+          <input type="password" placeholder="ghp_..." value="${state.localToken}" onchange="saveLocalToken(this.value)" />
+        </div>
+      `;
+    }
+
+    function renderPanelArea() {
+      const box = document.getElementById("panel-area");
+      if (state.activePanel === "dashboard") {
+        box.innerHTML = "";
+        return;
+      }
+      if (!state.data) {
+        box.innerHTML = `<div class="pop-divider"></div><div class="info-box">数据加载中...</div>`;
+        return;
+      }
+
+      if (state.activePanel === "holdings") {
+        const itemsHtml = state.data.cards.map((c, idx) => `
+          <div class="form-fund-item">
+            <div class="form-fund-name">${c.name}</div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label>持仓 (¥)</label>
+                <input type="number" step="100" id="inp-h-${idx}" value="${c.principal}" />
+              </div>
+              <div class="form-field">
+                <label>单次加仓 (¥)</label>
+                <input type="number" step="100" id="inp-b-${idx}" value="${c.base_unit}" />
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+        box.innerHTML = `
+          <div class="pop-divider"></div>
+          <div class="info-box">Manage Holdings & Strategy</div>
+          ${tokenInputHtml()}
+          ${itemsHtml}
+          <button class="primary-btn" id="btn-save-config" onclick="submitSaveConfig()">Save Changes</button>
+        `;
+      } else if (state.activePanel === "snapshot") {
+        box.innerHTML = `
+          <div class="pop-divider"></div>
+          ${tokenInputHtml()}
+          <button class="primary-btn" id="btn-snapshot" onclick="runAction('/api/snapshot', 'btn-snapshot', '📸 Run Snapshot')">📸 Run Snapshot</button>
+        `;
+      } else if (state.activePanel === "audit") {
+        box.innerHTML = `
+          <div class="pop-divider"></div>
+          ${tokenInputHtml()}
+          <button class="primary-btn" id="btn-audit" onclick="runAction('/api/audit', 'btn-audit', '🚀 Start Audit')">🚀 Start Audit</button>
+        `;
+      } else if (state.activePanel === "quarter") {
+        box.innerHTML = `
+          <div class="pop-divider"></div>
+          <div class="info-box">自动从天天基金获取最新前十大重仓股 (按持仓市值排序)</div>
+          ${tokenInputHtml()}
+          <button class="primary-btn" id="btn-quarter" onclick="runAction('/api/update-holdings', 'btn-quarter', '🔄 一键更新季报持仓')">🔄 一键更新季报持仓</button>
+        `;
+      }
+    }
+
+    function getAuthHeaders() {
+      const headers = { "Content-Type": "application/json" };
+      if (state.localToken) headers["X-GitHub-Token"] = state.localToken;
+      return headers;
+    }
+
+    async function submitSaveConfig() {
+      const btn = document.getElementById("btn-save-config");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        const updates = {};
+        state.data.cards.forEach((c, idx) => {
+          const h = parseFloat(document.getElementById(`inp-h-${idx}`).value);
+          const b = parseFloat(document.getElementById(`inp-b-${idx}`).value);
+          updates[c.full_name] = { holding_value: h, base_unit: b };
+        });
+        const res = await fetch("/api/save-config", {
+          method: "POST",
+          headers: getAuthHeaders(),
+          body: JSON.stringify({ updates }),
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) throw new Error(json.error || json.message || "保存失败");
+        showToast(json.message || "Updated Successfully!");
+        await fetchDashboard(true);
+      } catch (e) {
+        showToast("❌ " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Changes";
+      }
+    }
+
+    async function runAction(endpoint, btnId, defaultLabel) {
+      const btn = document.getElementById(btnId);
+      btn.disabled = true;
+      btn.textContent = "Processing...";
+      try {
+        const res = await fetch(endpoint, { method: "POST", headers: getAuthHeaders() });
+        const json = await res.json();
+        if (!res.ok || !json.ok) throw new Error(json.error || json.message || "操作失败");
+        showToast("✅ " + (json.message || "Done!"));
+        await fetchDashboard(true);
+      } catch (e) {
+        showToast("❌ " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = defaultLabel;
+      }
+    }
+
+    function toggleStabilityChart() {
+      state.chartOpen = !state.chartOpen;
+      const wrap = document.getElementById("stability-chart-wrap");
+      wrap.style.display = state.chartOpen ? "block" : "none";
+      if (state.chartOpen) renderStabilityChart();
+    }
+
+    function renderStabilityChart() {
+      const wrap = document.getElementById("stability-chart-wrap");
+      const fh = state.data?.factor_history || {};
+      const dates = Object.keys(fh).sort().slice(-20);
+      if (!dates.length) {
+        wrap.innerHTML = `<div class="chart-box" style="font-size:12px;color:#888;">暂无因子历史数据</div>`;
+        return;
+      }
+      const fundNames = [...new Set(dates.flatMap((d) => Object.keys(fh[d] || {})))];
+      const colors = ["#007aff", "#ff3b30", "#34c759", "#ff9500", "#af52de", "#5ac8fa"];
+
+      let minV = 0.65, maxV = 1.35;
+      dates.forEach((d) => {
+        fundNames.forEach((fn) => {
+          const v = fh[d]?.[fn];
+          if (typeof v === "number") {
+            if (v < minV) minV = v;
+            if (v > maxV) maxV = v;
+          }
+        });
+      });
+
+      const W = 260, H = 120, pad = 14;
+      const xStep = dates.length > 1 ? (W - pad * 2) / (dates.length - 1) : 0;
+      const yScale = (v) => H - pad - ((v - minV) / (maxV - minV || 1)) * (H - pad * 2);
+
+      const paths = fundNames.map((fn, fi) => {
+        const pts = [];
+        dates.forEach((d, di) => {
+          const v = fh[d]?.[fn];
+          if (typeof v === "number") {
+            pts.push(`${(pad + di * xStep).toFixed(1)},${yScale(v).toFixed(1)}`);
+          }
+        });
+        if (!pts.length) return "";
+        return `<polyline fill="none" stroke="${colors[fi % colors.length]}" stroke-width="1.8" points="${pts.join(" ")}" />`;
+      }).join("");
+
+      const legend = fundNames.map((fn, fi) => {
+        const shortN = fn.split("(")[0].trim().slice(0, 4);
+        return `<span class="legend-item"><span class="legend-dot" style="background:${colors[fi % colors.length]}"></span>${shortN}</span>`;
+      }).join("");
+
+      wrap.innerHTML = `
+        <div class="chart-box">
+          <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}">
+            <line x1="${pad}" y1="${yScale(1.0).toFixed(1)}" x2="${W - pad}" y2="${yScale(1.0).toFixed(1)}" stroke="#ddd" stroke-dasharray="3,3" />
+            ${paths}
+          </svg>
+          <div class="chart-legend">${legend}</div>
+        </div>
+      `;
+    }
+
+    function toggleCard(fullName) {
+      if (state.expandedFunds.has(fullName)) state.expandedFunds.delete(fullName);
+      else state.expandedFunds.add(fullName);
+      renderMain();
+    }
+
+    function renderMain() {
+      const d = state.data;
+      if (!d) return;
+
+      // 顶部时间与状态
+      document.getElementById("greeting-text").textContent = `${d.time.greeting} | ${d.time.shortTime}`;
+      const pill = document.getElementById("status-pill");
+      pill.className = `status-pill ${d.time.isTrading ? "trading" : "closed"}`;
+      document.getElementById("status-icon").textContent = d.time.isTrading ? "⚡" : "☕";
+      document.getElementById("status-text").textContent = d.time.isTrading ? "交易中" : "休市中";
+      document.getElementById("zen-switch").classList.toggle("on", state.zenMode);
+
+      const s = d.summary;
+      const val1 = state.zenMode ? "****" : fmtMoney(s.total_profit);
+      let val2 = "💎";
+      let deltaHtml = "";
+      if (state.zenMode) {
+        val2 = "****";
+      } else if (s.actual_data_ready) {
+        val2 = fmtMoney(s.total_actual_profit);
+        const deltaColor = s.delta_val >= 0 ? "#00ab41" : "#ff2b2b";
+        deltaHtml = `<div class="metric-delta" style="color:${deltaColor}">${fmtMoney(s.delta_val)} 差额</div>`;
+      }
+      const val3 = `${s.est_yield_rate >= 0 ? "+" : ""}${s.est_yield_rate.toFixed(2)}%`;
+      const val4 = s.actual_data_ready
+        ? `${s.act_yield_rate >= 0 ? "+" : ""}${s.act_yield_rate.toFixed(2)}%`
+        : "💎";
+
+      // 最新日期标题
+      let latestDateSub = "";
+      if (d.cards.length && d.cards[0].h_stats?.full_last_date) {
+        const ymd = d.cards[0].h_stats.full_last_date.split("-");
+        if (ymd.length === 3) {
+          latestDateSub = `${ymd[0]}年${Number(ymd[1])}月${Number(ymd[2])}日收益情况`;
+        }
+      }
+
+      const cardsHtml = d.cards.map((card) => {
+        const isOpen = state.expandedFunds.has(card.full_name);
+        const icon = card.est > 0 ? "👑" : "📿";
+        let suffix = ` ${card.est >= 0 ? "+" : ""}${card.est.toFixed(2)}%`;
+        if (card.signal_type === "BUY") suffix += " 🎯 机会";
+        else if (card.signal_type === "SELL") suffix += " 🔥 止盈";
+
+        // 审计胶囊
+        let auditHtml = "";
+        if (card.audit_data) {
+          auditHtml = `<div class="audit-pill" style="background:${card.audit_data.color};color:${card.audit_data.text_color}"><strong>${card.audit_data.tag}</strong> | ${card.audit_data.text}</div>`;
+        }
+
+        // 昨日盈亏条
+        let yestHtml = "";
+        const hs = card.h_stats;
+        if (hs && hs.last_date !== "-") {
+          const yColor = hs.yesterday > 0 ? "var(--red)" : "var(--green)";
+          const ySignPct = hs.yesterday > 0 ? "+" : "";
+          const yMoney = state.zenMode ? "****" : `${card.yes_profit >= 0 ? "+" : "-"}¥${Math.round(Math.abs(card.yes_profit)).toLocaleString("en-US")}`;
+          const sIcon = hs.streak_type === "up" ? "🔥" : hs.streak_type === "down" ? "🥶" : "😐";
+          const sText = hs.streak_type === "up" ? `${hs.streak}连涨` : hs.streak_type === "down" ? `${hs.streak}连跌` : "平盘";
+          let dateDisplay = hs.last_date;
+          if (hs.full_last_date) {
+            const ymd = hs.full_last_date.split("-");
+            if (ymd.length === 3) dateDisplay = `${ymd[0]}年${Number(ymd[1])}月${Number(ymd[2])}日`;
+          }
+          yestHtml = `
+            <div class="yesterday-bar">
+              <div class="y-left">
+                <span class="y-date">${dateDisplay}</span>
+                <span class="y-sep"></span>
+                <span class="y-val" style="color:${yColor}">${ySignPct}${hs.yesterday.toFixed(2)}%</span>
+                <span class="y-val" style="color:${yColor}">${yMoney}</span>
+              </div>
+              <div class="streak-badge">${sIcon}<span>${sText}</span></div>
+            </div>
+          `;
+        }
+
+        // 信号卡片
+        let sigHtml = "";
+        if (card.signal_type === "BUY") {
+          sigHtml = `<div class="signal-buy"><div>🎯 ${card.signal_desc}</div><div class="signal-action">👉 ${card.action_advice}</div></div>`;
+        } else if (card.signal_type === "SELL") {
+          sigHtml = `<div class="signal-sell"><div>🔥 ${card.signal_desc}</div><div class="signal-action">👉 ${card.action_advice}</div></div>`;
+        }
+
+        const pColor = card.profit > 0 ? "var(--red)" : "var(--green)";
+        const profitDisplay = state.zenMode ? `<span style="color:#aaa">****</span>` : fmtMoney(card.profit, true);
+        const principalDisplay = state.zenMode ? "****" : `¥${Math.round(card.principal).toLocaleString("en-US")}`;
+
+        const stocksHtml = (card.stocks || []).map((st, idx) => {
+          const pct = st.pct;
+          let bg = "#8e8e93", label = "--";
+          if (pct !== null && pct !== undefined) {
+            bg = pct > 0 ? "var(--red)" : pct < 0 ? "var(--green)" : "#8e8e93";
+            label = `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`;
+          }
+          return `
+            <div class="ios-row">
+              <div class="ios-index">${idx + 1}</div>
+              <div class="ios-name" title="${st.name}">${st.name}</div>
+              <div class="ios-pill" style="background:${bg}">${label}</div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="fund-card ${isOpen ? "expanded" : ""}">
+            <button class="fund-header" onclick="toggleCard('${card.full_name.replace(/'/g, "\\'")}')">
+              <span>${icon} ${card.display_name}${suffix}</span>
+              <span class="fund-chevron">▾</span>
+            </button>
+            <div class="fund-body">
+              ${auditHtml}
+              ${yestHtml}
+              ${sigHtml}
+              <div class="card-detail-grid">
+                <div class="detail-box">
+                  <div class="detail-label">今日预估盈亏</div>
+                  <div class="detail-profit" style="color:${pColor}">${profitDisplay}</div>
+                  <div style="height:14px"></div>
+                  <div class="detail-label">本金</div>
+                  <div class="detail-principal">${principalDisplay}</div>
+                </div>
+                <div class="stocks-grid">${stocksHtml}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const indicesHtml = (d.indices || []).map((idx) => {
+        const ch = idx.change;
+        const valStr = ch === null || ch === undefined ? "--" : `${ch >= 0 ? "+" : ""}${ch.toFixed(2)}%`;
+        const c = ch > 0 ? "var(--red)" : ch < 0 ? "var(--green)" : "var(--text-main)";
+        return `
+          <div class="index-card">
+            <div class="index-name">${idx.label}</div>
+            <div class="index-val" style="color:${c}">${valStr}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("main-content").innerHTML = `
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-label">今日预估收益 <span class="metric-date">${d.est_date_str}</span></div>
+            <div class="metric-value">${val1}</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">今日实际收益</div>
+            <div class="metric-value">${val2}</div>
+            ${deltaHtml}
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">预估收益率</div>
+            <div class="metric-value">${val3}</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">实际收益率</div>
+            <div class="metric-value">${val4}</div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span class="section-title">PORTFOLIO</span>
+          <span class="section-sub">${latestDateSub}</span>
+        </div>
+
+        ${cardsHtml}
+
+        <div class="divider"></div>
+        <div class="section-header" style="margin-top:0;">
+          <span class="section-title">MARKET INDICES</span>
+        </div>
+        <div class="indices-grid">${indicesHtml}</div>
+      `;
+
+      if (state.chartOpen) renderStabilityChart();
+    }
+
+    async function fetchDashboard(manual = false) {
+      const dot = document.getElementById("refresh-dot");
+      dot.classList.add("loading");
+      try {
+        const headers = {};
+        if (state.localToken) headers["X-GitHub-Token"] = state.localToken;
+        const res = await fetch("/api/dashboard", { headers });
+        const json = await res.json();
+        if (!res.ok || !json.ok) throw new Error(json.error || "接口返回异常");
+        state.data = json;
+        renderMain();
+        if (manual) showToast("已刷新最新行情");
+        else if (json.signal_msg) showToast(json.signal_msg);
+      } catch (e) {
+        if (!state.data) {
+          document.getElementById("main-content").innerHTML = `<div class="skeleton">加载失败：${e.message}</div>`;
+        }
+      } finally {
+        dot.classList.remove("loading");
+      }
+    }
+
+    // 启动即拉取 + 每 30 秒静默刷新
+    fetchDashboard(false);
+    setInterval(() => fetchDashboard(false), 30000);
+  </script>
+</body>
+</html>
