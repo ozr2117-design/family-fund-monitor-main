@@ -2,57 +2,57 @@
     "财通周期优选混合C (025547)": {
         "factor": 1.0796,
         "holding_value": 47223.49,
-        "base_unit": 10000.0,
+        "base_unit": 10000,
         "holdings": [
             {
-                "code": "sh605376",
-                "name": "博迁新材",
-                "weight": 9.43
+                "code": "sh688625",
+                "name": "呈和科技",
+                "weight": 6.68
             },
             {
                 "code": "sh600500",
                 "name": "中化国际",
-                "weight": 7.73
+                "weight": 5.61
             },
             {
                 "code": "sh600259",
                 "name": "中稀有色",
-                "weight": 7.03
-            },
-            {
-                "code": "sz002203",
-                "name": "海亮股份",
-                "weight": 6.86
-            },
-            {
-                "code": "sh600549",
-                "name": "厦门钨业",
-                "weight": 5.35
-            },
-            {
-                "code": "sh605589",
-                "name": "圣泉集团",
                 "weight": 5.02
-            },
-            {
-                "code": "sh688625",
-                "name": "呈和科技",
-                "weight": 4.49
-            },
-            {
-                "code": "hk00189",
-                "name": "东岳集团",
-                "weight": 4.43
-            },
-            {
-                "code": "sz300285",
-                "name": "国瓷材料",
-                "weight": 4.15
             },
             {
                 "code": "sh603663",
                 "name": "三祥新材",
-                "weight": 4.07
+                "weight": 4.7
+            },
+            {
+                "code": "sh603067",
+                "name": "振华股份",
+                "weight": 4.18
+            },
+            {
+                "code": "sh601168",
+                "name": "西部矿业",
+                "weight": 4.1
+            },
+            {
+                "code": "sh601208",
+                "name": "东材科技",
+                "weight": 3.93
+            },
+            {
+                "code": "sz002428",
+                "name": "云南锗业",
+                "weight": 3.9
+            },
+            {
+                "code": "sz002080",
+                "name": "中材科技",
+                "weight": 3.85
+            },
+            {
+                "code": "sz301526",
+                "name": "国际复材",
+                "weight": 3.73
             }
         ],
         "shares": 85102.7
@@ -60,57 +60,57 @@
     "财通科技创新混合C (008984)": {
         "factor": 0.8833,
         "holding_value": 10911.7,
-        "base_unit": 10000.0,
+        "base_unit": 10000,
         "holdings": [
             {
-                "code": "sz300308",
-                "name": "中际旭创",
-                "weight": 9.53
+                "code": "sz300570",
+                "name": "太辰光",
+                "weight": 9.75
             },
             {
                 "code": "sz300502",
                 "name": "新易盛",
-                "weight": 9.5
+                "weight": 9.13
             },
             {
-                "code": "sz300570",
-                "name": "太辰光",
-                "weight": 9.47
+                "code": "sz300308",
+                "name": "中际旭创",
+                "weight": 9.13
             },
             {
-                "code": "sh688800",
-                "name": "瑞可达",
-                "weight": 8.24
+                "code": "sh603236",
+                "name": "移远通信",
+                "weight": 9.02
             },
             {
-                "code": "sz300548",
-                "name": "长芯博创",
-                "weight": 8.23
-            },
-            {
-                "code": "sh688807",
-                "name": "优迅股份",
-                "weight": 8.12
+                "code": "sz301183",
+                "name": "东田微",
+                "weight": 8.68
             },
             {
                 "code": "sh688313",
                 "name": "仕佳光子",
-                "weight": 8.09
+                "weight": 8.11
+            },
+            {
+                "code": "sh688800",
+                "name": "瑞可达",
+                "weight": 8.05
+            },
+            {
+                "code": "sh688001",
+                "name": "华兴源创",
+                "weight": 7.88
             },
             {
                 "code": "sh688498",
                 "name": "源杰科技",
-                "weight": 7.66
-            },
-            {
-                "code": "sz300394",
-                "name": "天孚通信",
-                "weight": 7.25
+                "weight": 6.29
             },
             {
                 "code": "hk06869",
                 "name": "长飞光纤光缆",
-                "weight": 6.15
+                "weight": 6.1
             }
         ],
         "shares": 9255.83
@@ -118,57 +118,57 @@
     "路博迈中国动力股票C (020237)": {
         "factor": 1.1641,
         "holding_value": 129381.53,
-        "base_unit": 10000.0,
+        "base_unit": 10000,
         "holdings": [
             {
-                "code": "sh688498",
-                "name": "源杰科技",
-                "weight": 4.67
+                "code": "sh688143",
+                "name": "长盈通",
+                "weight": 4.82
             },
             {
-                "code": "sh688195",
-                "name": "腾景科技",
-                "weight": 4.63
+                "code": "hk02269",
+                "name": "药明生物",
+                "weight": 4.81
             },
             {
-                "code": "sh600066",
-                "name": "宇通客车",
-                "weight": 4.52
-            },
-            {
-                "code": "sh605117",
-                "name": "德业股份",
-                "weight": 4.36
+                "code": "sz300866",
+                "name": "安克创新",
+                "weight": 4.25
             },
             {
                 "code": "sz000338",
                 "name": "潍柴动力",
-                "weight": 4.14
+                "weight": 4.03
             },
             {
-                "code": "sz002463",
-                "name": "沪电股份",
-                "weight": 3.82
+                "code": "sz301165",
+                "name": "锐捷网络",
+                "weight": 4.01
             },
             {
-                "code": "sz002028",
-                "name": "思源电气",
-                "weight": 3.77
+                "code": "sh603296",
+                "name": "华勤技术",
+                "weight": 4.01
             },
             {
-                "code": "sz300274",
-                "name": "阳光电源",
-                "weight": 3.77
+                "code": "sz000703",
+                "name": "恒逸石化",
+                "weight": 3.99
             },
             {
-                "code": "hk01378",
-                "name": "中国宏桥",
-                "weight": 3.73
+                "code": "sh688702",
+                "name": "盛科通信",
+                "weight": 3.9
             },
             {
-                "code": "sz002812",
-                "name": "恩捷股份",
-                "weight": 3.37
+                "code": "sh688012",
+                "name": "中微公司",
+                "weight": 3.87
+            },
+            {
+                "code": "sh600066",
+                "name": "宇通客车",
+                "weight": 3.8
             }
         ],
         "shares": 113016.71
@@ -176,7 +176,7 @@
     "摩根均衡精选混合A (021273)": {
         "factor": 0.685,
         "holding_value": 247904.45,
-        "base_unit": 10000.0,
+        "base_unit": 10000,
         "holdings": [
             {
                 "code": "sh601233",
@@ -234,57 +234,57 @@
     "华安品质甄选混合A (013680)": {
         "factor": 0.6959,
         "holding_value": 119422.94,
-        "base_unit": 10000.0,
+        "base_unit": 10000,
         "holdings": [
             {
-                "code": "sh688359",
-                "name": "三孚新科",
-                "weight": 5.0
-            },
-            {
-                "code": "sh600869",
-                "name": "远东股份",
-                "weight": 4.5
-            },
-            {
-                "code": "sh688981",
-                "name": "中芯国际",
-                "weight": 4.0
-            },
-            {
-                "code": "sz300308",
-                "name": "中际旭创",
-                "weight": 4.0
-            },
-            {
-                "code": "sz300835",
-                "name": "龙磁科技",
-                "weight": 3.5
-            },
-            {
-                "code": "sh603950",
-                "name": "长源东谷",
-                "weight": 3.5
-            },
-            {
-                "code": "sz301511",
-                "name": "德福科技",
-                "weight": 3.0
+                "code": "sh600507",
+                "name": "方大特钢",
+                "weight": 4.35
             },
             {
                 "code": "sh688256",
                 "name": "寒武纪",
-                "weight": 3.0
+                "weight": 3.03
             },
             {
-                "code": "sz000519",
-                "name": "中兵红箭",
-                "weight": 3.0
+                "code": "hk02273",
+                "name": "固生堂",
+                "weight": 2.72
             },
             {
-                "code": "sh605589",
-                "name": "圣泉集团",
+                "code": "sz300400",
+                "name": "劲拓股份",
+                "weight": 2.7
+            },
+            {
+                "code": "sz300483",
+                "name": "首华燃气",
+                "weight": 2.56
+            },
+            {
+                "code": "sz002488",
+                "name": "金固股份",
+                "weight": 2.53
+            },
+            {
+                "code": "sh603011",
+                "name": "合锻智能",
                 "weight": 2.5
+            },
+            {
+                "code": "sh688183",
+                "name": "生益电子",
+                "weight": 2.49
+            },
+            {
+                "code": "hk00688",
+                "name": "中国海外发展",
+                "weight": 2.38
+            },
+            {
+                "code": "sz002225",
+                "name": "濮耐股份",
+                "weight": 2.25
             }
         ],
         "shares": 112940.17
