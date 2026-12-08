@@ -1,7 +1,7 @@
 {
     "财通周期优选混合C (025547)": {
         "factor": 1.1004,
-        "holding_value": 45581.01,
+        "holding_value": 46542.67,
         "base_unit": 10000,
         "holdings": [
             {
@@ -59,7 +59,7 @@
     },
     "财通科技创新混合C (008984)": {
         "factor": 0.936,
-        "holding_value": 10321.18,
+        "holding_value": 10676.6,
         "base_unit": 10000,
         "holdings": [
             {
@@ -175,7 +175,7 @@
     },
     "摩根均衡精选混合A (021273)": {
         "factor": 0.7076,
-        "holding_value": 251912.19,
+        "holding_value": 252786.22,
         "base_unit": 10000,
         "holdings": [
             {
@@ -233,7 +233,7 @@
     },
     "华安品质甄选混合A (013680)": {
         "factor": 0.8148,
-        "holding_value": 117006.02,
+        "holding_value": 119897.28,
         "base_unit": 10000,
         "holdings": [
             {
