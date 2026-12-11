@@ -1,6 +1,6 @@
 {
     "财通周期优选混合C (025547)": {
-        "factor": 0.9252,
+        "factor": 1.0053,
         "holding_value": 46083.11,
         "base_unit": 10000,
         "holdings": [
@@ -58,7 +58,7 @@
         "shares": 85102.7
     },
     "财通科技创新混合C (008984)": {
-        "factor": 0.9715,
+        "factor": 0.9065,
         "holding_value": 10416.51,
         "base_unit": 10000,
         "holdings": [
@@ -116,8 +116,8 @@
         "shares": 9255.83
     },
     "路博迈中国动力股票C (020237)": {
-        "factor": 0.9241,
-        "holding_value": 128194.85,
+        "factor": 0.9253,
+        "holding_value": 125437.25,
         "base_unit": 10000,
         "holdings": [
             {
