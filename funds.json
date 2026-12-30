@@ -1,6 +1,6 @@
 {
     "财通周期优选混合C (025547)": {
-        "factor": 1.2273,
+        "factor": 1.2839,
         "holding_value": 40611.01,
         "base_unit": 10000,
         "holdings": [
@@ -58,7 +58,7 @@
         "shares": 85102.7
     },
     "财通科技创新混合C (008984)": {
-        "factor": 0.8227,
+        "factor": 0.8478,
         "holding_value": 9340.98,
         "base_unit": 10000,
         "holdings": [
@@ -116,8 +116,8 @@
         "shares": 9255.83
     },
     "路博迈中国动力股票C (020237)": {
-        "factor": 0.9742,
-        "holding_value": 120521.02,
+        "factor": 0.9768,
+        "holding_value": 120430.61,
         "base_unit": 10000,
         "holdings": [
             {
@@ -174,7 +174,7 @@
         "shares": 113016.71
     },
     "摩根均衡精选混合A (021273)": {
-        "factor": 0.6753,
+        "factor": 0.65,
         "holding_value": 249503.29,
         "base_unit": 10000,
         "holdings": [
@@ -232,7 +232,7 @@
         "shares": 213177.79
     },
     "华安品质甄选混合A (013680)": {
-        "factor": 1.0133,
+        "factor": 0.9844,
         "holding_value": 111743.0,
         "base_unit": 10000,
         "holdings": [
