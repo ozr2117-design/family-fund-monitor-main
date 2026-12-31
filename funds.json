@@ -1,6 +1,6 @@
 {
     "财通周期优选混合C (025547)": {
-        "factor": 1.2839,
+        "factor": 1.199,
         "holding_value": 41342.89,
         "base_unit": 10000,
         "holdings": [
@@ -232,7 +232,7 @@
         "shares": 213177.79
     },
     "华安品质甄选混合A (013680)": {
-        "factor": 0.9844,
+        "factor": 1.1727,
         "holding_value": 113753.34,
         "base_unit": 10000,
         "holdings": [
